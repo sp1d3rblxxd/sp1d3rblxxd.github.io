@@ -1,33 +1,27 @@
+/* Base */
 body {
     margin: 0;
     min-height: 100vh;
-
-    background-image: url("assets/static-dark.gif");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-color: black;
 }
 
+/* Layout */
 header {
-    text-align: center;
     padding: 30px;
+    font-size: 40px;
+    text-align: center;
 }
 
-header h1 {
-    font-family: 'UnifrakturMaguntia', cursive;
-    font-weight: 400;
-    font-style: normal;
-    color: whitesmoke;
+#twitch-embed {
+    display: flex;
+    justify-content: center;
+    margin: 40px;
+    filter: drop-shadow(0 0 5px whitesmoke);
 }
 
-.fit-picture {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center;
-    box-shadow: 0 0 15px whitesmoke;
+footer {
+    padding-bottom: 10px;
+    text-align: center;
 }
 
 .link-icons {
@@ -38,22 +32,41 @@ header h1 {
     padding: 40px;
 }
 
+/* Text and image effects */
+.unifrakturmaguntia-regular,
+.link-icons i {
+    background-image: url(assets/static-dark.gif);
+    background-size: cover;
+    background-position: center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.unifrakturmaguntia-regular {
+    font-family: "UnifrakturMaguntia", cursive;
+    font-weight: 400;
+    font-style: normal;
+    filter: drop-shadow(0 0 5px whitesmoke);
+}
+
+.fit-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    filter: drop-shadow(0 0 5px whitesmoke);
+}
+
+/* Social icons */
 .link-icons i {
     font-size: x-large;
-    color: whitesmoke;
     transition: transform 0.3s ease, color 0.3s ease;
+    filter: drop-shadow(0 0 5px whitesmoke);
 }
 
 .fa-brands:hover {
-    color: crimson;
     transform: scale(1.3);
-    filter: drop-shadow(0 0 20px crimson);
-}
-
-.copyright {
-    color: whitesmoke;
-}
-
-footer {
-    text-align: center;
+    filter: drop-shadow(0 0 5px crimson);
 }

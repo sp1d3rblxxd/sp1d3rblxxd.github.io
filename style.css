@@ -1,0 +1,59 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background-image: url("assets/static-dark.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: whitesmoke;
+}
+
+.fit-picture {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    box-shadow: 0 0 15px whitesmoke;
+}
+
+.link-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    padding: 40px;
+}
+
+.link-icons i {
+    font-size: x-large;
+    color: whitesmoke;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.fa-brands:hover {
+    color: crimson;
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 20px crimson);
+}
+
+.copyright {
+    color: whitesmoke;
+}
+
+footer {
+    text-align: center;
+}

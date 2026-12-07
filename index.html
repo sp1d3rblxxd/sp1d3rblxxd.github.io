@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en-US">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Official profile and projects page for sp1d3rblxxd, founder and CEO of Sick Software.">
     <title>sp1d3r's web</title>
 
     <link rel="stylesheet" href="style.css">
@@ -14,10 +14,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;display=swap" rel="stylesheet">
 </head>
+
 <body>
     <header>
         <h1 class="gothic-font">sp1d3r's web</h1>
-        <div class="music-player" role="group" aria-label="Music player">
+        <div class="music-player" aria-label="Music player">
             <button id="previous-track" type="button" aria-label="Previous song">
                 <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
             </button>
@@ -28,15 +29,14 @@
                 <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
             </button>
             <span id="track-title" class="music-track" aria-live="polite"></span>
-            <audio id="music-audio" preload="none" hidden></audio>
+            <audio id="music-audio" preload="metadata" hidden></audio>
         </div>
     </header>
 
     <main>
         <section class="profile" aria-labelledby="profile-name">
             <img class="fit-picture" src="assets/IMG_3552.jpeg"
-                alt="sp1d3rblxxd's profile picture of a clown wearing black and white"
-                width="736" height="736" decoding="async">
+                alt="sp1d3rblxxd's profile picture of a clown wearing black and white">
 
             <div class="profile-info">
                 <h3 id="profile-name" class="gothic-font">Spider</h3>
@@ -48,7 +48,7 @@
                 </p>
 
                 <p class="gothic-font">
-                        Local time: <time id="local-time" aria-live="off"></time>
+                    Local time: <time id="local-time">
                 </p>
 
                 <p class="gothic-font">I'm a professional programmer with multiple degrees in computer science, and I'm
@@ -58,208 +58,137 @@
                 </p>
             </div>
             <nav class="platform-links" aria-label="Platform links">
-                <a href="https://github.com/sp1d3rblxxd" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
-                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                <a href="https://github.com/sp1d3rblxxd" target="_blank" aria-label="GitHub">
+                    <i class="fa-brands fa-github"></i>
                 </a>
-                <a href="https://discord.com/users/sp1d3rblxxd" target="_blank" rel="noopener noreferrer" aria-label="Discord (opens in a new tab)">
-                    <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                <a href="https://discord.com/users/sp1d3rblxxd" target="_blank" aria-label="Discord">
+                    <i class="fa-brands fa-discord"></i>
                 </a>
-                <a href="https://www.twitch.tv/sp1d3rblxxd" target="_blank" rel="noopener noreferrer" aria-label="Twitch (opens in a new tab)">
-                    <i class="fa-brands fa-twitch" aria-hidden="true"></i>
+                <a href="https://www.twitch.tv/sp1d3rblxxd" target="_blank" aria-label="Twitch">
+                    <i class="fa-brands fa-twitch"></i>
                 </a>
-                <a href="https://play.xbox.com/user/sp1d3rblxxd" target="_blank" rel="noopener noreferrer" aria-label="Xbox (opens in a new tab)">
-                    <i class="fa-brands fa-xbox" aria-hidden="true"></i>
+                <a href="https://play.xbox.com/user/sp1d3rblxxd" target="_blank" aria-label="XBOX">
+                    <i class="fa-brands fa-xbox"></i>
                 </a>
-                <a href="https://profile.playstation.com/sp1d3rblxxd" target="_blank" rel="noopener noreferrer" aria-label="PlayStation (opens in a new tab)">
-                    <i class="fa-brands fa-playstation" aria-hidden="true"></i>
+                <a href="https://profile.playstation.com/sp1d3rblxxd" target="_blank" aria-label="PlayStation">
+                    <i class="fa-brands fa-playstation"></i>
                 </a>
-                <a href="https://steamcommunity.com/id/sp1d3rblxxd/" target="_blank" rel="noopener noreferrer" aria-label="Steam (opens in a new tab)">
-                    <i class="fa-brands fa-steam" aria-hidden="true"></i>
+                <a href="https://steamcommunity.com/id/sp1d3rblxxd/" target="_blank" aria-label="Steam">
+                    <i class="fa-brands fa-steam"></i>
                 </a>
             </nav>
         </section>
 
-        <div id="twitch-embed" aria-label="Twitch channel preview"></div>
+        <div id="twitch-embed"></div>
     </main>
 
     <footer>
         <small class="gothic-font">
-            Copyright © <time id="copyright-year"></time> Colby Boucher (sp1d3rblxxd). All rights reserved.
+            Copyright © <time>2027</time> Colby Boucher (sp1d3rblxxd). All rights reserved.
         </small>
     </footer>
 
-    <script src="https://embed.twitch.tv/embed/v1.js" defer></script>
+    <script src="https://embed.twitch.tv/embed/v1.js"></script>
     <script>
-        "use strict";
+        new Twitch.Embed("twitch-embed", {
+            width: 854,
+            height: 480,
+            channel: "sp1d3rblxxd",
+            muted: true
+        });
+    </script>
 
+    <script>
+        const audio = document.getElementById("music-audio");
+        const playButton = document.getElementById("toggle-play");
+        const playIcon = document.getElementById("play-icon");
+        const trackTitle = document.getElementById("track-title");
         const tracks = [
             { title: "Florida Boy", src: "assets/flac/Robb Bank$ - Florida Boy.flac" },
             { title: "Spiders", src: "assets/flac/System Of A Down - Spiders.flac" },
             { title: "SPIDERBLOOD", src: "assets/flac/Witchouse 40k - SPIDERBLOOD.flac" }
         ];
+        let playlist = shuffleTracks();
+        let currentTrack = 0;
 
-        function shuffleTracks(items) {
-            const shuffled = [...items];
-
-            for (let index = shuffled.length - 1; index > 0; index -= 1) {
-                const randomIndex = Math.floor(Math.random() * (index + 1));
-                [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+        function shuffleTracks() {
+            const shuffled = [...tracks];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const randomIndex = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[i]];
             }
-
             return shuffled;
         }
 
-        function initializeMusicPlayer() {
-            const audio = document.getElementById("music-audio");
-            const playButton = document.getElementById("toggle-play");
-            const playIcon = document.getElementById("play-icon");
-            const trackTitle = document.getElementById("track-title");
-            const previousButton = document.getElementById("previous-track");
-            const nextButton = document.getElementById("next-track");
+        function loadTrack() {
+            audio.src = playlist[currentTrack].src;
+            trackTitle.textContent = playlist[currentTrack].title;
+        }
 
-            let playlist = shuffleTracks(tracks);
-            let currentTrack = 0;
+        function playTrack() {
+            audio.play().catch(error => console.error("Unable to play music:", error));
+        }
 
-            function loadTrack() {
-                audio.removeAttribute("src");
-                audio.load();
-                trackTitle.textContent = playlist[currentTrack].title;
+        function advanceTrack(direction) {
+            currentTrack += direction;
+            if (currentTrack >= playlist.length) {
+                playlist = shuffleTracks();
+                currentTrack = 0;
+            } else if (currentTrack < 0) {
+                currentTrack = playlist.length - 1;
             }
-
-            function playTrack() {
-                audio.src = playlist[currentTrack].src;
-                const playPromise = audio.play();
-
-                if (playPromise !== undefined) {
-                    playPromise.catch((error) => {
-                        console.error("Unable to play music:", error);
-                        playButton.setAttribute("aria-label", "Play music");
-                        playButton.setAttribute("aria-pressed", "false");
-                    });
-                }
-            }
-
-            function advanceTrack(direction) {
-                currentTrack += direction;
-
-                if (currentTrack >= playlist.length) {
-                    playlist = shuffleTracks(tracks);
-                    currentTrack = 0;
-                } else if (currentTrack < 0) {
-                    currentTrack = playlist.length - 1;
-                }
-
-                loadTrack();
-                playTrack();
-            }
-
-            playButton.addEventListener("click", () => {
-                if (audio.paused) {
-                    playTrack();
-                } else {
-                    audio.pause();
-                }
-            });
-
-            previousButton.addEventListener("click", () => advanceTrack(-1));
-            nextButton.addEventListener("click", () => advanceTrack(1));
-            audio.addEventListener("ended", () => advanceTrack(1));
-            audio.addEventListener("error", () => {
-                trackTitle.textContent = "Audio unavailable";
-                playButton.setAttribute("aria-label", "Play music");
-                playButton.setAttribute("aria-pressed", "false");
-            });
-            audio.addEventListener("play", () => {
-                playButton.setAttribute("aria-label", "Pause music");
-                playButton.setAttribute("aria-pressed", "true");
-                playIcon.classList.replace("fa-play", "fa-pause");
-            });
-            audio.addEventListener("pause", () => {
-                playButton.setAttribute("aria-label", "Play music");
-                playButton.setAttribute("aria-pressed", "false");
-                playIcon.classList.replace("fa-pause", "fa-play");
-            });
 
             loadTrack();
+            playTrack();
         }
 
-        function initializeLocalTime() {
-            const localTime = document.getElementById("local-time");
-            const formatter = new Intl.DateTimeFormat("en-US", {
-                timeZone: "America/New_York",
-                weekday: "short",
-                year: "numeric",
-                month: "short",
-                day: "numeric",
-                hour: "numeric",
-                minute: "2-digit",
-                second: "2-digit",
-                timeZoneName: "short"
-            });
-
-            function updateLocalTime() {
-                const now = new Date();
-                localTime.dateTime = now.toISOString();
-                localTime.textContent = formatter.format(now);
+        playButton.addEventListener("click", () => {
+            if (audio.paused) {
+                playTrack();
+            } else {
+                audio.pause();
             }
+        });
+        document.getElementById("previous-track").addEventListener("click", () => advanceTrack(-1));
+        document.getElementById("next-track").addEventListener("click", () => advanceTrack(1));
+        audio.addEventListener("ended", () => advanceTrack(1));
+        audio.addEventListener("play", () => {
+            playButton.setAttribute("aria-label", "Pause music");
+            playButton.setAttribute("aria-pressed", "true");
+            playIcon.classList.replace("fa-play", "fa-pause");
+        });
+        audio.addEventListener("pause", () => {
+            playButton.setAttribute("aria-label", "Play music");
+            playButton.setAttribute("aria-pressed", "false");
+            playIcon.classList.replace("fa-pause", "fa-play");
+        });
 
-            updateLocalTime();
-            window.setInterval(updateLocalTime, 1000);
+        loadTrack();
+    </script>
+
+    <script>
+        const localTime = document.getElementById("local-time");
+        const formatter = new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/New_York",
+            weekday: "short",
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            second: "2-digit",
+            timeZoneName: "short"
+        });
+
+        function updateLocalTime() {
+            const now = new Date();
+            localTime.dateTime = now.toISOString();
+            localTime.textContent = formatter.format(now);
         }
 
-        function initializeCopyright() {
-            const year = document.getElementById("copyright-year");
-            const currentYear = new Date().getFullYear();
-            year.textContent = String(currentYear);
-            year.dateTime = String(currentYear);
-        }
-
-        function initializeTwitchEmbed() {
-            const loadEmbed = () => {
-                if (typeof window.Twitch === "undefined") {
-                    return;
-                }
-
-                new window.Twitch.Embed("twitch-embed", {
-                    width: "100%",
-                    height: "100%",
-                    channel: "sp1d3rblxxd",
-                    layout: "video-with-chat",
-                    theme: "dark",
-                    autoplay: false,
-                    muted: true,
-                    parent: [window.location.hostname]
-                });
-            };
-
-            if (!("IntersectionObserver" in window)) {
-                loadEmbed();
-                return;
-            }
-
-            const embed = document.getElementById("twitch-embed");
-            const observer = new IntersectionObserver((entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) {
-                    observer.disconnect();
-                    loadEmbed();
-                }
-            }, { rootMargin: "200px" });
-
-            observer.observe(embed);
-        }
-
-        function initializePage() {
-            initializeMusicPlayer();
-            initializeLocalTime();
-            initializeCopyright();
-            initializeTwitchEmbed();
-        }
-
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", initializePage, { once: true });
-        } else {
-            initializePage();
-        }
+        updateLocalTime();
+        setInterval(updateLocalTime, 1000);
     </script>
 </body>
+
 </html>

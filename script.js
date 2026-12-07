@@ -29,12 +29,13 @@ function initializeMusicPlayer() {
     let currentTrack = 0;
 
     function loadTrack() {
-        const track = playlist[currentTrack];
-        audio.src = track.src;
-        trackTitle.textContent = track.title;
+        audio.removeAttribute("src");
+        audio.load();
+        trackTitle.textContent = playlist[currentTrack].title;
     }
 
     function playTrack() {
+        audio.src = playlist[currentTrack].src;
         const playPromise = audio.play();
 
         if (playPromise !== undefined) {
@@ -122,17 +123,37 @@ function initializeCopyright() {
 }
 
 function initializeTwitchEmbed() {
-    if (typeof window.Twitch === "undefined") {
+    const loadEmbed = () => {
+        if (typeof window.Twitch === "undefined") {
+            return;
+        }
+
+        new window.Twitch.Embed("twitch-embed", {
+            width: "100%",
+            height: "100%",
+            channel: "sp1d3rblxxd",
+            layout: "video-with-chat",
+            theme: "dark",
+            autoplay: false,
+            muted: true,
+            parent: [window.location.hostname]
+        });
+    };
+
+    if (!("IntersectionObserver" in window)) {
+        loadEmbed();
         return;
     }
 
-    new window.Twitch.Embed("twitch-embed", {
-        width: "100%",
-        height: 480,
-        channel: "sp1d3rblxxd",
-        muted: true,
-        parent: [window.location.hostname]
-    });
+    const embed = document.getElementById("twitch-embed");
+    const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            loadEmbed();
+        }
+    }, { rootMargin: "200px" });
+
+    observer.observe(embed);
 }
 
 initializeMusicPlayer();
